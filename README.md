@@ -25,9 +25,13 @@ There are 252 instances. The name of an instance, e.g. `5x10_25_incr_rand_-1_1.4
 - the limit on the number of active machines minus the number of machines: `0`, `-1` or `-2`;
 - the horizon factor: `1.2`, `1.4` or `1.6`.
 
+## Setup of the experiments
+
+Python 3.11, PySCIPOpt 5.5.0, SCIP 9.2.3, SoPlex 7.1.5 (modified to reseed its random bound perturbations at every solve) and Cython 3.2.4, on machines with two Intel Xeon Gold 5222 CPUs and 93 GB of available memory. The CPU frequency is fixed to 2.5 GHz in all runs.
+
 ## Configurations
 
-All runs use one thread and a time limit of 3600 s. All reported times are in seconds. The CPU frequency is fixed to 2.5 GHz in all runs.
+All runs use one thread and a time limit of 3600 s. All reported times are in seconds.
 
 | Name in the files | Description |
 |---|---|
@@ -96,3 +100,7 @@ Settings of the primal heuristics:
 - LNS: run in the full calls. Each pass uses at most 1000 partial solutions missing one job, or two jobs (2000 without an incumbent), of which the first 50% (25%) are the cheapest and the others are sampled at regular intervals. Each pass stops after 10 improvements. Without an incumbent, it also stops after a first solution once max(500, half the rank of the last improving partial solution) further ones bring no improvement.
 - New LNS, in addition: at most 300 nodes in which a job has no compatible schedule, local search from the 20 cheapest solutions and from every new incumbent, and 1000 random destroy sets of three or four jobs.
 - Randomized pricing: at most 4 retries, with the probabilities multiplied by 1.6 at each retry. With cuts, it is off from the first cut to the end of the root node.
+
+## Contact
+
+Marouane Felloussi, felloussi@zib.de
