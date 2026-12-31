@@ -27,7 +27,7 @@ There are 252 instances. The name of an instance, e.g. `5x10_25_incr_rand_-1_1.4
 
 ## Configurations
 
-All runs use one thread and a time limit of 3600 s. All reported times are in seconds.
+All runs use one thread and a time limit of 3600 s. All reported times are in seconds. The CPU frequency is fixed to 2.5 GHz in all runs.
 
 | Name in the files | Description |
 |---|---|
@@ -64,7 +64,11 @@ The configurations with cardinality rows in the reduction, and `dbb_bound_card`,
 
 ## Changes since the conference version
 
-The CPU frequency is fixed to 2.5 GHz in all runs.
+The baseline is the algorithm of our [conference
+paper](https://doi.org/10.1007/978-3-032-34519-6_7) (ISCO 2026), whose code is
+available in [branchprice_jssp](https://github.com/marouane-f/branchprice_jssp). The corrections
+to its text are listed in the [corrected version](https://hal.science/hal-05887375/document). The changes in the
+implementation are listed below.
 
 Corrections in the implementation:
 
